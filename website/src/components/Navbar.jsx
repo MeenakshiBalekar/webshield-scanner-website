@@ -94,6 +94,7 @@ const COMMON_NAV = [
       { label: 'Compliance Report',  href: '/compliance' },
       { label: 'Biz Logic Scan',     href: '/bizlogic' },
       { label: 'Patch Management',   href: '/patch' },
+      { label: 'Patch Advisories',   href: '/patch-advisories' },
       { label: 'EDR',                href: '/edr' },
     ],
   },

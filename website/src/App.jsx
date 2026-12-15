@@ -61,6 +61,7 @@ import ApiKeysPage from './pages/ApiKeysPage'
 import AuditLogPage from './pages/AuditLogPage'
 import SspmPage from './pages/SspmPage'
 import PatchManagementPage from './pages/PatchManagementPage'
+import PatchAdvisoriesPage from './pages/PatchAdvisoriesPage'
 import AgentManagementPage from './pages/AgentManagementPage'
 import ThreatIntelPage from './pages/ThreatIntelPage'
 import EdrPage from './pages/EdrPage'
@@ -178,6 +179,7 @@ export default function App() {
           <Route path="/scanner/shadow-ai" element={<ShadowAiPage />} />
           <Route path="/scanner/sspm"      element={<SspmPage />} />
           <Route path="/patch"             element={<PatchManagementPage />} />
+          <Route path="/patch-advisories"  element={<PrivateRoute><PatchAdvisoriesPage /></PrivateRoute>} />
           <Route path="/agents"            element={<PrivateRoute><AgentManagementPage /></PrivateRoute>} />
           <Route path="/threat"            element={<ThreatIntelPage />} />
           <Route path="/edr"               element={<PrivateRoute><EdrPage /></PrivateRoute>} />

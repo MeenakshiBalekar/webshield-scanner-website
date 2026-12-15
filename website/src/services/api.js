@@ -615,6 +615,30 @@ export const getPhishingCampaigns   = ()     => request('/api/phishing/campaigns
 export const createPhishingCampaign = (data) => request('/api/phishing/campaign', { method: 'POST', body: JSON.stringify(data) })
 export const getPhishingResults     = (id)   => request(`/api/phishing/campaigns/${encodeURIComponent(id)}/results`)
 
+// Patch Advisory Detector (component/patch-level CVEs — JWT required)
+export const getPatchAdvisories = (enabledOnly = false) =>
+  request(`/api/patch-advisories?enabledOnly=${enabledOnly ? 'true' : 'false'}`)
+export const createPatchAdvisory = (data) =>
+  request('/api/patch-advisories', { method: 'POST', body: JSON.stringify(data) })
+export const updatePatchAdvisory = (id, data) =>
+  request(`/api/patch-advisories/${encodeURIComponent(id)}`, { method: 'PUT', body: JSON.stringify(data) })
+export const deletePatchAdvisory = (id) =>
+  request(`/api/patch-advisories/${encodeURIComponent(id)}`, { method: 'DELETE' })
+export const importPatchAdvisories = (advisories) =>
+  request('/api/patch-advisories/import', { method: 'POST', body: JSON.stringify({ advisories }) })
+export const detectPatchAdvisories = ({ agentId = '', promote = false, ingest = false } = {}) => {
+  const q = new URLSearchParams()
+  if (promote) q.set('promote', 'true')
+  if (ingest)  q.set('ingest', 'true')
+  const qs = q.toString()
+  const path = agentId
+    ? `/api/patch-advisories/detect/${encodeURIComponent(agentId)}`
+    : '/api/patch-advisories/detect'
+  return request(`${path}${qs ? `?${qs}` : ''}`)
+}
+export const fingerprintPatchAdvisory = (url) =>
+  request('/api/patch-advisories/fingerprint', { method: 'POST', body: JSON.stringify({ url }) })
+
 // Udyo360 Images — hardened container image catalog (public, no auth)
 export const getImageStats      = ()     => request('/api/images/stats')
 export const getImageCategories = ()     => request('/api/images/categories')
